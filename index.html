@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Корпусная мебель на заказ</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Шапка -->
+        <header>
+            <div class="header-content">
+                <h1>🏠 Корпусная мебель</h1>
+                <p class="subtitle">Производство по европейским стандартам</p>
+            </div>
+            <div class="cart-btn" onclick="openCart()">
+                🛒 <span id="cart-count">0</span>
+            </div>
+        </header>
+
+        <!-- Категории -->
+        <div class="categories" id="categories"></div>
+        
+        <!-- Товары -->
+        <div class="products" id="products"></div>
+
+        <!-- Модальное окно корзины -->
+        <div id="cart-modal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeCart()">&times;</span>
+                <h2>Запрос на расчёт</h2>
+                
+                <div id="cart-items"></div>
+                
+                <div class="form-section">
+                    <input 
+                        type="tel" 
+                        id="phone" 
+                        placeholder="Ваш телефон *" 
+                        required
+                    >
+                    <input 
+                        type="text" 
+                        id="address" 
+                        placeholder="Город, адрес доставки *" 
+                        required
+                    >
+                    <textarea 
+                        id="comment" 
+                        placeholder="Комментарий (размеры, пожелания)"
+                        rows="3"
+                    ></textarea>
+                </div>
+                
+                <button class="checkout-btn" onclick="checkout()">
+                    Отправить запрос на расчёт
+                </button>
+                
+                <p class="hint">
+                    * Менеджер рассчитает стоимость индивидуально и свяжется с вами
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
